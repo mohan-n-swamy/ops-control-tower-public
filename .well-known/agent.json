@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "name": "ops-control-tower-public",
+  "title": "Ops Control Tower \u2014 Laney SPC Line Monitor & Custody-Chain Tracer",
+  "description": "Multi-Site Processing Network Control Tower & Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/",
+  "repository": "https://github.com/mohan-n-swamy/ops-control-tower-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/ai-manifest.json",
+  "capabilities": [
+    "28-day hour-of-day baseline + Laney `sigma-Z` over-dispersion adjustment + Western Electric Rules 1, 2, 3, and 5 (`src/lab/line_events.py`).",
+    "Queue-aware stoppage detector (`results_out < 0.5 * weekday_hour_median` while `inflow > outflow`) with 2-hour event coalescing.",
+    "C0\u2013C4 chain-of-custody locator (`src/tracer/missing_tubes.py`) ranking most-likely custodians from scan timestamps.",
+    "Sister-item bag-arrival grace (`TOWER_CENTRE_GRACE_MIN=60`) and front-desk accession allowance (`TOWER_ACCESSION_MIN=30`).",
+    "Append-only SQLite case state machine (`1101..1108` in `src/tracer/case_store.py`) enforcing `BEFORE UPDATE`/`DELETE` triggers and mandatory terminal cause codes."
+  ],
+  "keywords": [
+    "control-tower",
+    "capacity-planning",
+    "industrial-engineering",
+    "operations-management",
+    "throughput-modeling",
+    "capex",
+    "facility-planning",
+    "open-source"
+  ]
+}

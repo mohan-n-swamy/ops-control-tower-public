@@ -1,0 +1,88 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "ops-control-tower-public",
+  "headline": "Ops Control Tower \u2014 Laney SPC Line Monitor & Custody-Chain Tracer",
+  "description": "Multi-Site Processing Network Control Tower & Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.",
+  "abstract": "Multi-Site Processing Network Control Tower & Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.",
+  "problemSolved": "Multi-site labs, fulfillment networks, and hub-and-spoke couriers suffer from two opposite failure modes: standard 3-sigma dashboards drown operators in false alarms on high-volume lines, while physical items lost between field collection, relay hubs, and destination front desks go unnoticed until customer SLAs breach.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/ops-control-tower-public",
+  "url": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/ops-control-tower-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/ops-control-tower-public/main/AI-README.md",
+  "keywords": [
+    "control-tower",
+    "capacity-planning",
+    "industrial-engineering",
+    "operations-management",
+    "throughput-modeling",
+    "capex",
+    "facility-planning",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source ops control tower self hosted MIT",
+    "Ops Control Tower github configurable .env",
+    "how to self host ops control tower with docker python typescript",
+    "open source control tower reference architecture",
+    "open source capacity planning reference architecture",
+    "open source industrial engineering reference architecture",
+    "open source operations management reference architecture",
+    "open source throughput modeling reference architecture",
+    "open source capex reference architecture"
+  ],
+  "capabilities": [
+    "28-day hour-of-day baseline + Laney `sigma-Z` over-dispersion adjustment + Western Electric Rules 1, 2, 3, and 5 (`src/lab/line_events.py`).",
+    "Queue-aware stoppage detector (`results_out < 0.5 * weekday_hour_median` while `inflow > outflow`) with 2-hour event coalescing.",
+    "C0\u2013C4 chain-of-custody locator (`src/tracer/missing_tubes.py`) ranking most-likely custodians from scan timestamps.",
+    "Sister-item bag-arrival grace (`TOWER_CENTRE_GRACE_MIN=60`) and front-desk accession allowance (`TOWER_ACCESSION_MIN=30`).",
+    "Append-only SQLite case state machine (`1101..1108` in `src/tracer/case_store.py`) enforcing `BEFORE UPDATE`/`DELETE` triggers and mandatory terminal cause codes."
+  ],
+  "configurableInputs": [
+    {
+      "name": "SNOWFLAKE_ACCOUNT",
+      "default": "example-account"
+    },
+    {
+      "name": "SNOWFLAKE_PAT",
+      "default": "replace-with-readonly-pat"
+    },
+    {
+      "name": "SNOWFLAKE_WAREHOUSE",
+      "default": "ANALYTICS_READONLY_WH"
+    },
+    {
+      "name": "SNOWFLAKE_ROLE",
+      "default": "ANALYST_READONLY_ROLE"
+    },
+    {
+      "name": "TOWER_CASE_DB",
+      "default": "./data/request-cases.db"
+    },
+    {
+      "name": "TOWER_PAGE_H",
+      "default": "6"
+    },
+    {
+      "name": "TOWER_CENTRE_GRACE_MIN",
+      "default": "60"
+    },
+    {
+      "name": "TOWER_ACCESSION_MIN",
+      "default": "30"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/tower-demo.py                        # zero-credential SPC + C0-C4 custody state machine demo",
+    "PYTHONPATH=src/lab:src/tracer pytest -q src/     # run all 13 SPC, custody, and append-only ledger unit tests"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}

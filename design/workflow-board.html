@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ops Control Tower — Append-Only Missing-Item State Machine — Architecture & Operations Surface</title>
+<style>
+  :root {
+    --bg: #111110;
+    --panel: #191816;
+    --line: #2E2C28;
+    --ink: #F2EFE9;
+    --muted: #A39E93;
+    --accent: #D97757;
+    --ok: #5CA37C;
+    --warn: #E0A84B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 36px 44px;
+    width: 1440px;
+    min-height: 900px;
+    font-variant-numeric: tabular-nums;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 15px; max-width: 960px; line-height: 1.45; }
+  .meta-right {
+    text-align: right;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  .kpi-val { font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .kpi-note { font-size: 12px; color: var(--ok); }
+  .flow-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    background: var(--bg);
+  }
+  .step-idx {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .arrow { color: var(--muted); font-size: 14px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .panel-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+  .env-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--warn);
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="badge">WORKFLOW · FAIL-CLOSED CUSTODY RECOVERY</div>
+      <h1>Ops Control Tower — Append-Only Missing-Item State Machine</h1>
+      <div class="sub">Integer State Codes (1101–1108) · Mandatory Root-Cause Labels on Terminal Close · Sister-Item Bag Grace</div>
+    </div>
+    <div class="meta-right">
+      <div>LICENSE · MIT OPEN SOURCE</div>
+      <div>DATA · SYNTHETIC DEMO SEED</div>
+      <div>CONFIG · .env + ADAPTERS</div>
+    </div>
+  </div>
+  <div class="kpis"><div class="kpi"><div class="kpi-label">Watch State</div><div class="kpi-val">1101</div><div class="kpi-note">Opens at logistic TAT without paging</div></div><div class="kpi"><div class="kpi-label">Escalation State</div><div class="kpi-val">1102 Missing</div><div class="kpi-note">Fires at fatal TAT or >60m sister gap</div></div><div class="kpi"><div class="kpi-label">Recovery States</div><div class="kpi-val">1105 / 1106</div><div class="kpi-note">Auto-transitions on scan or rebook</div></div><div class="kpi"><div class="kpi-label">Learning Labels</div><div class="kpi-val">7 Causes</div><div class="kpi-note">Mandatory on 1107 Lost & 1108 Closed</div></div></div>
+  <div class="flow-bar"><div class="step"><span class="step-idx">01</span><span>1101 Watch</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">02</span><span>1102 Missing</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">03</span><span>1103/1104 Search</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">04</span><span>1105 Recovered / 1108 Cause-Closed</span></div></div>
+  <div class="panel">
+    <div class="panel-title">Live Synthetic Control Surface · Configurable Invariants</div>
+    <table>
+      <thead><tr><th>Code</th><th>State Name</th><th>Transition Actor</th><th>Guard / Invariant</th><th>Downstream Effect</th></tr></thead>
+      <tbody><tr><td>1101</td><td>Watch</td><td>System (`sync`)</td><td>Past logistic TAT, inside fatal TAT</td><td>Tracked silently on board</td></tr><tr><td>1102</td><td>Missing</td><td>System (`sync`)</td><td>Past fatal TAT or >30m unaccessioned drop</td><td>Pages last custodian (`C0..C4`)</td></tr><tr><td>1105</td><td>Recovered</td><td>System (`sync`)</td><td>All items on request scanned at destination</td><td>Auto-resolves active alert</td></tr><tr><td>1107 / 1108</td><td>Declared Lost / Closed</td><td>Operator (`move`)</td><td>Requires 1 of 7 structured `CAUSES`</td><td>Feeds weekly root-cause pareto</td></tr></tbody>
+    </table>
+  </div>
+  <div class="env-strip">
+    <span>Configurable Inputs (.env.example):</span>
+    <code>TOWER_CASE_DB</code><code>TOWER_PAGE_H</code><code>TOWER_ACCESSION_MIN</code>
+  </div>
+</body>
+</html>
